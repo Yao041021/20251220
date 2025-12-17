@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>數位教材期中報告</title>
+    <link rel="stylesheet" href="style.css">
+    <!-- 載入 Noto Sans JP 以提升日文字體顯示（選用，若無網路也不影響） -->
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;700&display=swap" rel="stylesheet">
+    <script src="https://cdn.jsdelivr.net/npm/p5@1.9.2/lib/p5.js"></script>
+    <script src="scorm_api_wrapper.js"></script>
+    <script src="sketch.js"></script>
+</head>
+   <body onload="scorm_init()" onunload="scorm_finish()">
+     <!-- 標題改由 p5.js 在 canvas 中繪製，移除 HTML overlay 以避免重複 -->
+         <div id="titleOverlay" class="title-overlay">
+             <div class="main-interface-container">
+                <button id="videoBtn" class="resource-btn">影片資源區</button>
+                 <div class="title-box">
+                     <h1>日文五十音小測驗</h1>
+                     <p class="subtitle">點選任一處開始測驗</p>
+                 </div>
+                 <button id="recordBtn" class="record-btn">紀錄</button>
+             </div>
+         </div>
+         <!-- 模式選擇界面（初始隱藏，由 sketch.js 控制） -->
+         <div id="modeOverlay" class="title-overlay" style="display: none;">
+             <div class="title-box">
+                 <h1>選擇測驗模式</h1>
+                 <div style="display: flex; gap: 20px; margin-top: 20px; justify-content: center;">
+                     <button id="modeMultiChoice" class="mode-btn">選擇題</button>
+                     <button id="modeMatching" class="mode-btn">連連看</button>
+                     <button id="modeSentenceScramble" class="mode-btn">句子重組</button>
+                 </div>
+             </div>
+         </div>
+         <!-- 自訂游標（DOM 元素）：使用者要求的手指 emoji 👆，固定定位並且不攔截事件 -->
+         <div id="customCursor" aria-hidden="true">👆</div>         
+         <!-- 紀錄彈出視窗 (位置不變) -->
+         <div id="recordOverlay">
+           <div class="record-box">
+             <!-- 紀錄內容將由 JS 動態填入 -->
+           </div>
+         </div>
+         <!-- 新增：影片資源彈出視窗 -->
+         <div id="videoOverlay" class="video-overlay">
+            <div class="video-box">
+                <div class="video-item">
+                    <iframe src="https://www.youtube.com/embed/fdiWhw_ErZ8?si=vSkPRqa1tiqn6s0T" title="YouTube video player" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
+                </div>
+                <div class="video-item">
+                    <iframe src="https://www.youtube.com/embed/akZ_Os4Xv7U?si=cXkxSfNlKDXh9HOy" title="YouTube video player" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
+                </div>
+                <div class="video-item">
+                    <iframe src="https://www.youtube.com/embed/sKSzuUvRW2c?si=bTUYKOtRPLbxxyXI" title="YouTube video player" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
+                </div>
+            </div>
+         </div>
+         </body>
+ </html>

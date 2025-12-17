@@ -1,0 +1,243 @@
+html, body {
+  margin: 0;
+  padding: 0;
+}
+
+canvas {
+  display: block;
+}
+
+/* 隱藏原生游標（主要為確保自訂游標能完全覆蓋系統指標） */
+html, body, canvas, .title-overlay, #modeOverlay {
+  cursor: none !important;
+}
+
+/* 全局 body 視覺 */
+body {
+  overflow: hidden; /* 隱藏滾動條 */
+  background-color: rgb(20, 20, 80); /* 與畫布背景一致 */
+}
+
+/* 覆蓋整個視窗的 overlay（中央顯示標題） */
+.title-overlay {
+  position: fixed; /* cover the whole viewport */
+  left: 0;
+  top: 0;
+  width: 100%;
+  height: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  pointer-events: auto; /* 攔截滑鼠事件 */
+  z-index: 9999;
+}
+
+/* 新增：用於包裹主介面標題框和紀錄按鈕的容器 */
+.main-interface-container {
+  display: flex;
+  align-items: center; /* 垂直置中對齊標題框和按鈕 */
+  gap: 25px; /* 標題框與按鈕之間的間距 */
+}
+
+.title-box {
+  background-color: rgb(8, 10, 35); /* 與 canvas 背景一致（較暗） */
+  border: 3px solid #add8e6; /* 與 canvas 中的邊框粗細與顏色一致 */
+  border-radius: 25px; /* 與 canvas rect 的 25px 對應 */
+  padding: 18px 28px;
+  width: 420px;
+  height: 100px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  box-shadow: 0 6px 18px rgba(0,0,0,0.25);
+}
+
+.title-box h1 {
+  margin: 0;
+  color: rgb(200, 220, 255);
+  font-size: 48px; /* 與 canvas textSize(48) 對應 */
+  text-align: center;
+  font-family: "Noto Sans JP", "Noto Sans", "Microsoft JhengHei", sans-serif;
+  pointer-events: auto; /* allow selection if user wants to copy text */
+}
+
+.subtitle {
+  margin: 8px 0 0 0;
+  color: red; /* 使用者要求紅色 */
+  font-size: 18px;
+  text-align: center;
+}
+
+/* 模式選擇按鈕 */
+.mode-btn {
+  background-color: rgb(50, 100, 180);
+  color: white;
+  border: 2px solid #add8e6;
+  padding: 12px 24px;
+  font-size: 18px;
+  border-radius: 8px;
+  cursor: pointer;
+  font-family: "Noto Sans JP", "Microsoft JhengHei", sans-serif;
+  transition: all 0.3s ease;
+}
+
+.mode-btn:hover {
+  background-color: rgb(80, 130, 200);
+  box-shadow: 0 0 10px rgba(173, 216, 230, 0.8);
+  transform: scale(1.05);
+}
+
+.mode-btn:active {
+  transform: scale(0.95);
+}
+
+/* 自訂游標樣式：固定定位、置頂、但不攔截滑鼠事件 */
+#customCursor {
+  position: fixed;
+  left: 0;
+  top: 0;
+  transform: translate(-50%, -50%);
+  z-index: 10000; /* 蓋過 overlay */
+  pointer-events: none; /* 不攔截點擊 */
+  font-size: 36px; /* 可依需求調整或由 sketch.js 動態變更 */
+  line-height: 1;
+  display: none; /* 由 sketch.js 控制顯示時機 */
+}
+
+/* quiz option styles (visual helper if needed) */
+.quiz-hidden {
+  display: none;
+}
+
+/* 紀錄按鈕 */
+.record-btn {
+  background-color: rgb(180, 50, 80);
+  color: white;
+  border: 2px solid #ffc0cb; /* Light pink border */
+  padding: 12px 24px; /* 調整大小以匹配模式按鈕 */
+  font-size: 18px;
+  border-radius: 8px;
+  cursor: pointer !important; /* 確保覆蓋全域的 none */
+  font-family: "Noto Sans JP", "Microsoft JhengHei", sans-serif;
+  transition: all 0.3s ease;
+  /* 移除 position: fixed 和 display: none，因為它現在是介面的一部分 */
+}
+
+.record-btn:hover {
+  background-color: rgb(200, 80, 110);
+  box-shadow: 0 0 10px rgba(255, 192, 203, 0.8);
+  transform: scale(1.05);
+}
+
+/* 影片資源按鈕 */
+.resource-btn {
+  background-color: rgb(50, 180, 80); /* 綠色系，與紀錄按鈕區分 */
+  color: white;
+  border: 2px solid #90ee90; /* Light green border */
+  padding: 12px 24px;
+  font-size: 18px;
+  border-radius: 8px;
+  cursor: pointer !important;
+  font-family: "Noto Sans JP", "Microsoft JhengHei", sans-serif;
+  transition: all 0.3s ease;
+}
+
+.resource-btn:hover {
+  background-color: rgb(80, 200, 110);
+  box-shadow: 0 0 10px rgba(144, 238, 144, 0.8); /* 淺綠色光暈 */
+  transform: scale(1.05);
+}
+
+
+/* 紀錄彈出視窗 */
+#recordOverlay {
+  position: fixed;
+  left: 0;
+  top: 0;
+  width: 100%;
+  height: 100%;
+  background-color: rgba(0, 0, 0, 0.6);
+  display: none; /* 初始隱藏 */
+  align-items: center;
+  justify-content: center;
+  z-index: 9999;
+}
+
+/* 影片彈出視窗 */
+.video-overlay {
+  position: fixed;
+  left: 0;
+  top: 0;
+  width: 100%;
+  height: 100%;
+  background-color: rgba(0, 0, 0, 0.8); /* 背景更暗以凸顯影片 */
+  display: none; /* 初始隱藏 */
+  align-items: center;
+  justify-content: center;
+  z-index: 9999;
+}
+
+.video-box {
+  background-color: rgb(15, 15, 50);
+  border: 2px solid #90ee90; /* 綠色邊框 */
+  border-radius: 15px;
+  padding: 25px;
+  width: 80%;
+  max-width: 600px; /* 比紀錄框稍寬以容納影片 */
+  max-height: 80vh;
+  overflow-y: auto; /* 當內容過多時顯示滾動條 */
+  display: flex;
+  flex-direction: column;
+  gap: 25px; /* 每個影片之間的間距 */
+}
+
+/* 用於包裹 iframe 以維持 16:9 長寬比 */
+.video-item {
+  position: relative;
+  width: 100%;
+  padding-bottom: 56.25%; /* 16:9 Aspect Ratio (div height / div width) */
+}
+
+.video-item iframe {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+}
+
+.record-box {
+  background-color: rgb(15, 15, 50);
+  border: 2px solid #add8e6;
+  border-radius: 15px;
+  padding: 25px;
+  width: 80%;
+  max-width: 500px;
+  max-height: 70vh;
+  overflow-y: auto; /* 當內容過多時顯示滾動條 */
+  color: white;
+  display: flex; /* 使用 flexbox 佈局 */
+  flex-direction: column; /* 垂直排列 */
+  gap: 15px; /* 每個紀錄項目之間的間距 */
+}
+
+/* 單個紀錄項目的樣式 */
+.record-item {
+  background-color: rgba(255, 255, 255, 0.05);
+  border-left: 4px solid #ffc0cb; /* 左側的粉色高亮線 */
+  padding: 10px 15px;
+  border-radius: 5px;
+}
+
+.record-item p {
+  margin: 5px 0; /* 調整段落間距 */
+}
+
+/* 答對/答錯的顏色 */
+.record-item .correct {
+  color: #90ee90; /* 淺綠色 */
+}
+.record-item .incorrect {
+  color: #ff7f7f; /* 淺紅色 */
+}
